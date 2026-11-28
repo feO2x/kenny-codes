@@ -909,7 +909,6 @@ export default function SpeakingRecord({
   const today = useToday();
   const columns = useMemo(() => buildColumns(events, today), [events, today]);
   const tallest = Math.max(1, ...columns.map((c) => c.sessions.length));
-  const hasUpcoming = columns.some((c) => c.upcoming.length > 0);
 
   const allSessions = useMemo(() => columns.flatMap((c) => c.sessions), [columns]);
 
@@ -1474,33 +1473,8 @@ export default function SpeakingRecord({
           })}
         </ol>
 
-        <figcaption className={styles.legend}>
-          <span className={styles.legendItem}>
-            <span className={styles.square} aria-hidden="true" /> One talk, workshop, or webinar
-          </span>
-          {hasUpcoming && (
-            <span className={styles.legendItem}>
-              <span className={clsx(styles.square, styles.squareUpcoming)} aria-hidden="true" /> Upcoming
-            </span>
-          )}
-          <span>
-            <span className={styles.hintPointer}>
-              {yearLink
-                ? 'Hover or focus a square to preview, click to open, or select a year to jump to its sessions.'
-                : 'Hover or focus a square to preview; click to open.'}
-            </span>
-            <span className={styles.hintHybrid}>
-              {yearLink
-                ? 'Hover, focus, or tap a square for details, click to open, or select a year to jump to its sessions.'
-                : 'Hover, focus, or tap a square for details; click to open.'}
-            </span>
-            <span className={styles.hintTouch}>
-              {yearLink
-                ? 'Tap or focus a square for details, or select a year to jump to its sessions.'
-                : 'Tap or focus a square for session details.'}
-            </span>
-          </span>
-          {allSessions.length > 0 && (
+        {allSessions.length > 0 && (
+          <div className={styles.actions}>
             <button
               ref={browseButtonRef}
               type="button"
@@ -1510,8 +1484,8 @@ export default function SpeakingRecord({
               onClick={toggleBrowsePanel}>
               {selectedSession ? 'Hide session browser' : 'Browse sessions'}
             </button>
-          )}
-        </figcaption>
+          </div>
+        )}
       </figure>
 
       <div className="kc-sr-only" role="status" aria-live="polite" aria-atomic="true">
