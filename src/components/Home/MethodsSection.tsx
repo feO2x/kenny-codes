@@ -8,10 +8,10 @@ const LEVELS = 3;
 
 /** Who writes the code in the Implementing Phase depends on how well you know the domain. */
 const implementers = {
-  coding: {name: 'Senior', level: 3, text: 'The agent writes the code. You save time.'},
+  coding: {name: 'For Seniors', level: 3, text: 'The agent writes the code in minutes.'},
   learning: [
-    {name: 'Advanced', level: 2, text: 'You write the code, the agent challenges you.'},
-    {name: 'Beginner', level: 1, text: 'The agent shows the code and explains, you type.'},
+    {name: 'For Mids', level: 2, text: 'You write the code, the agent challenges you.'},
+    {name: 'For Juniors', level: 1, text: 'The agent shows the code and explains, you type.'},
   ],
 };
 
@@ -118,14 +118,14 @@ export default function MethodsSection(): ReactNode {
               <li className={styles.phase}>
                 <span className={styles.phaseName}>Plan</span>
                 <span className={styles.phaseText}>
-                  Agree on the approach with the agent and freeze the plan in git.
+                  Write a Markdown plan, together with your AI Agent.
                 </span>
               </li>
               <li className={styles.phase}>
                 <span className={styles.phaseName}>Implement</span>
                 <span className={styles.phaseText}>
-                  One focused plan, verified by feedback loops. Let the agent write the code and save time,
-                  or write the code yourself and learn from the agent.
+                  Using the plan, let the agent write the code (Guided Coding),
+                  or write the code yourself and learn with the agent (Guided Learning).
                 </span>
                 <div className={styles.implementers}>
                   <ul className={styles.levels}>
