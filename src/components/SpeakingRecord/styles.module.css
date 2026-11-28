@@ -463,20 +463,10 @@
   cursor: default;
 }
 
-.legend {
+.actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.5rem;
   margin-top: 0.9rem;
-  font-size: 0.85rem;
-  color: var(--kc-muted);
-}
-
-.legendItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
 }
 
 .browseButton {
@@ -500,39 +490,6 @@
 .browseButton:focus-visible {
   border-color: var(--ifm-color-primary);
   background: var(--kc-accent-soft);
-}
-
-.hintHybrid,
-.hintTouch {
-  display: none;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .hintPointer {
-    display: none;
-  }
-
-  .hintTouch {
-    display: inline;
-  }
-}
-
-@media (any-hover: hover) and (any-pointer: coarse) {
-  .hintPointer,
-  .hintTouch {
-    display: none;
-  }
-
-  .hintHybrid {
-    display: inline;
-  }
-}
-
-.legendItem .square {
-  animation: none;
-  /* Same shape as the chart's squares at every width. */
-  width: min(var(--square), 14px);
-  height: min(var(--square), 14px);
 }
 
 
@@ -597,14 +554,10 @@
     margin-inline: -1rem;
   }
 
-  .record[data-bleed] .legend,
+  .record[data-bleed] .actions,
   .record[data-bleed] .detailsBar,
   .record[data-bleed] .popoverInline {
     margin-inline: 1rem;
-  }
-
-  .record[data-bleed] .legend {
-    padding-inline: 0;
   }
 }
 
