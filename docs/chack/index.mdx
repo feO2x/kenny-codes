@@ -37,21 +37,10 @@ CHACK is based on aspects of Domain-Driven Design, Hexagonal Architecture, and V
 
 <ChackDiagram />
 
-- **The Core** is everything that runs in memory: your domain model, your services, your DTOs, your validators. It holds the logic that makes the software worth building, and it never performs an I/O call itself. When it needs one, it goes through an abstraction that belongs to the Core.
+- **The Core** is everything that runs in memory: your domain model, your services, your DTOs, your validators. It holds the important logic and only performs I/O calls through abstractions.
 - **Humble Objects** sit at the process boundary and take care of data access. Each one does two things: perform the actual I/O calls to one third-party system, and map the data going out and coming back. They follow the [Humble Object pattern](http://xunitpatterns.com/Humble%20Object.html) from Gerard Meszaros' [xUnit Test Patterns](http://xunitpatterns.com/).
 - **Automated Tests** follow the [test pyramid](https://martinfowler.com/bliki/TestPyramid.html). Unit Tests exercise the Core with Humble Objects replaced by in-memory Test Doubles, which is why thousands of them can run in seconds. Integration and End-to-End Tests cover the happy path and wiring against third-party systems and act as a second line of defense against regression.
 - **The Composition Root** assembles the pieces at startup - usually with a DI container and configuration from files, environment variables, and command-line arguments. It is described in depth in Mark Seemann's and Steven van Deursen's [Dependency Injection Principles, Practices, and Patterns](https://www.manning.com/books/dependency-injection-principles-practices-patterns).
-
-Most arrows in the diagram are compile-time dependencies, like in UML:
-
-- an open arrowhead means one category **references** another
-- a dashed line with a hollow triangle means one type **implements or derives from** another
-
-The Composition Root knows the Core; the Core does not know the Composition Root. Humble Objects and Test Doubles implement the I/O abstractions. The abstractions themselves belong to the Core according to the [Dependency Inversion Principle](https://www.labri.fr/perso/clement/enseignements/ao/DIP.pdf), which is why both boxes carry the brand gradient. The one double-headed arrow on the left represents I/O calls happening at runtime.
-
-The placements along the process boundary are deliberate. The Humble Objects box sits **on** the boundary, because they make outgoing calls or receive incoming ones. Integration Tests **straddle** the boundary: they may exercise the system under test inside or outside the test runner process. End-to-End Tests sit **outside**, to the right of the boundary, because they usually start the system under test in another process (e.g., via Docker Compose). Unit Tests and their Test Doubles stay inside the test runner process. Every category may also use the frameworks and libraries it references, so those arrows are left out to keep the picture readable.
-
-All of this can happen in a single project, and **CHACK encourages you to keep the number of projects in your codebase small**.
 
 ## The main problem CHACK solves
 
@@ -61,7 +50,7 @@ Codebases get hard to maintain at two extremes.
 
 At one extreme, **too little abstraction** produces "Spaghetti Code". Too many responsibilities accumulate in a single type: business rules become tangled with calls to third-party systems (e.g., with SQL statements and HTTP calls), files grow to thousands of lines, and even simple tests require a database. Every change becomes risky because parts of the code can't be tested in isolation.
 
-**Excessive abstraction** sits at the opposite extreme. Applying principles like SOLID and design patterns mechanically produces dozens of interfaces and tiny classes, plus layers of indirection. The code may be loosely coupled, yet understanding a single domain behavior requires tracing it across half a dozen abstractions.
+**Excessive abstraction** sits at the opposite extreme. Applying principles like SOLID and design patterns mechanically produces dozens of interfaces and tiny classes, plus layers of indirection. The code may be loosely coupled, yet understanding a single domain behavior requires tracing it across several abstractions.
 
 CHACK avoids both extremes with two rules:
 
