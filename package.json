@@ -39,7 +39,7 @@
     "@docusaurus/utils": "3.10.2",
     "satori": "^0.63.2",
     "sharp": "^0.35.5",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "~6.0.3"
   },
   "browserslist": {
